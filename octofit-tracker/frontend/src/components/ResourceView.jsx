@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fetchResource } from '../utils/api';
+import { getPaginationMeta, normalizeCollectionResponse } from '../utils/api';
 
 function renderValue(value) {
   if (Array.isArray(value)) {
@@ -17,7 +17,7 @@ function renderValue(value) {
   return String(value);
 }
 
-export default function ResourceView({ title, resource }) {
+export default function ResourceView({ title, endpointUrl }) {
   const [items, setItems] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [sourceUrl, setSourceUrl] = useState('');
@@ -32,7 +32,18 @@ export default function ResourceView({ title, resource }) {
       setError('');
 
       try {
-        const result = await fetchResource(resource);
+        const response = await fetch(endpointUrl);
+
+        if (!response.ok) {
+          throw new Error(`Request failed (${response.status})`);
+        }
+
+        const payload = await response.json();
+        const result = {
+          items: normalizeCollectionResponse(payload),
+          pagination: getPaginationMeta(payload),
+          sourceUrl: endpointUrl,
+        };
 
         if (!isMounted) {
           return;
@@ -59,7 +70,7 @@ export default function ResourceView({ title, resource }) {
     return () => {
       isMounted = false;
     };
-  }, [resource]);
+  }, [endpointUrl]);
 
   const columns = items.length > 0 ? Object.keys(items[0]) : [];
 
