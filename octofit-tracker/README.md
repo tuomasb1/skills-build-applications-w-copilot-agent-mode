@@ -110,9 +110,18 @@ The frontend is configured to proxy `/api` requests to the backend on port 8000.
 ### Backend (.env)
 ```
 PORT=8000
-MONGODB_URI=mongodb://localhost:27017/octofit-tracker
+MONGODB_URI=mongodb://localhost:27017/octofit_db
 NODE_ENV=development
 ```
+
+## API Base URL Behavior
+
+The backend builds its base URL from the environment:
+
+- If `CODESPACE_NAME` is set: `https://$CODESPACE_NAME-8000.app.github.dev`
+- If `CODESPACE_NAME` is not set: `http://localhost:8000`
+
+This value is exposed by `GET /api/health` as `baseUrl`.
 
 ## Features
 
