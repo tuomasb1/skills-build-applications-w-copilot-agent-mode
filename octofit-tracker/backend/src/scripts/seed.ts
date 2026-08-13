@@ -6,7 +6,7 @@ import { LeaderboardEntry } from '../models/LeaderboardEntry.js';
 import { WorkoutSuggestion } from '../models/WorkoutSuggestion.js';
 
 /**
- * Seed the octofit-tracker database with test data
+ * Test data seed description: seed the octofit_db database with test data.
  */
 async function seedDatabase() {
   try {
